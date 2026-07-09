@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ dashboard.app_name }}</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<button id="backToTop">↑</button>
+
+<body>
+
+    <div id="scroll-progress"></div>
+    <div class="status-bar">
+
+        <div class="status-left">
+
+            <span class="online-dot"></span>
+
+            <span>{{ dashboard.status }}</span>
+
+        </div>
+
+        <div class="status-right">
+
+            <span>Python {{ dashboard.python_version }}</span>
+
+            <span>{{ dashboard.environment }}</span>
+
+            <span id="clock">{{ dashboard.server_time }}</span>
+
+            <span>{{ dashboard.version }}</span>
+
+        </div>
+
+    </div>
+    <!-- ========================= -->
+    <!-- Navigation -->
+    <!-- ========================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+
+                Azure DevOps
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#technology">Technology</a></li>
+
+                <li><a href="#workflow">Workflow</a></li>
+
+                <li><a href="#architecture">Architecture</a></li>
+
+                <li><a href="#health">Health</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ========================= -->
+    <!-- Hero -->
+    <!-- ========================= -->
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+
+                Microsoft Azure • Flask • DevOps
+
+            </span>
+
+            <h1>
+
+                {{ dashboard.app_name }}
+
+            </h1>
+
+            <p class="hero-subtitle">
+
+                Enterprise Cloud Deployment Platform
+
+            </p>
+
+            <p class="hero-description">
+
+                Build, Deploy, Automate and Monitor applications using
+                Flask, Docker, Terraform, Azure, Kubernetes and
+                Azure DevOps.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn">
+
+                    Launch Dashboard
+
+                </button>
+
+                <button class="secondary-btn">
+
+                    View Architecture
+
+                </button>
+
+            </div>
+            <div class="hero-visual">
+
+                <div class="logo-cloud">
+
+                    <img src="{{ url_for('static', filename='images/logos/azure.svg') }}" alt="Azure">
+
+                    <img src="{{ url_for('static', filename='images/logos/docker.svg') }}" alt="Docker">
+
+                    <img src="{{ url_for('static', filename='images/logos/kubernetes.svg') }}" alt="Kubernetes">
+
+                    <img src="{{ url_for('static', filename='images/logos/terraform.svg') }}" alt="Terraform">
+
+                    <img src="{{ url_for('static', filename='images/logos/python.svg') }}" alt="Python">
+
+                    <img src="{{ url_for('static', filename='images/logos/github.svg') }}" alt="GitHub">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Technology Stack -->
+    <!-- Part 2 Starts Here -->
+    <!-- ========================= -->
+    <!-- Technology Stack -->
+    <!-- ========================= -->
+
+    <section id="technology" class="technology">
+
+        <div class="section-header">
+
+            <h2>Technology Stack</h2>
+
+            <p>
+                Technologies powering this Azure DevOps demonstration project.
+            </p>
+
+        </div>
+
+        <div class="tech-grid">
+
+            <!-- Python -->
+            <!-- Python -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="{{ url_for('static', filename='images/logos/python.svg') }}" alt="Python Logo">
+                </div>
+
+                <h3>Python</h3>
+
+                <p class="tech-version">Version {{ dashboard.python_version }}</p>
+
+                <p>Backend Language</p>
+
+                <span class="status running">
+                    Running
+                </span>
+
+            </div>
+
+
+
+            <!-- Flask -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+
+                    <img src="{{ url_for('static', filename='images/logos/flask.svg') }}" alt="Flask Logo">
+
+                </div>
+
+                <h3>Flask</h3>
+
+                <p>Web Framework</p>
+
+                <span class="status running">
+                    Running
+                </span>
+
+            </div>
+
+            <!-- Docker -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="{{ url_for('static', filename='images/logos/docker.svg') }}" alt="Docker Logo">
+                </div>
+
+                <h3>Docker</h3>
+
+                <p>Containerization</p>
+
+                <span class="status ready">
+                    Ready
+                </span>
+
+            </div>
+
+            <!-- Azure -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="{{ url_for('static', filename='images/logos/azure.svg') }}" alt="Microsoft Azure Logo">
+                </div>
+
+                <h3>Microsoft Azure</h3>
+
+                <p>Cloud Platform</p>
+
+                <span class="status connected">
+                    Connected
+                </span>
+
+            </div>
+
+            <!-- Terraform -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="{{ url_for('static', filename='images/logos/terraform.svg') }}" alt="Terraform Logo">
+                </div>
+
+                <h3>Terraform</h3>
+
+                <p>Infrastructure as Code</p>
+
+                <span class="status configured">
+                    Configured
+                </span>
+
+            </div>
+
+            <!-- Kubernetes -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="{{ url_for('static', filename='images/logos/kubernetes.svg') }}" alt="Kubernetes Logo">
+                </div>
+
+                <h3>Kubernetes</h3>
+
+                <p>Container Orchestration</p>
+
+                <span class="status pending">
+                    Pending
+                </span>
+
+            </div>
+
+            <!-- Azure DevOps -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="{{ url_for('static', filename='images/logos/azure-devops.svg') }}"
+                        alt="Azure DevOps Logo">
+                </div>
+
+                <h3>Azure DevOps</h3>
+
+                <p>CI / CD Pipeline</p>
+
+                <span class="status coming-soon">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            <!-- GitHub -->
+
+            <div class="tech-card">
+
+                <div class="tech-icon">
+                    <img src="{{ url_for('static', filename='images/logos/github.svg') }}" alt="GitHub Logo">
+                </div>
+
+                <h3>GitHub</h3>
+
+                <p>Version Control</p>
+
+                <span class="status running">
+                    Active
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- DevOps Workflow -->
+    <!-- ========================= -->
+
+    <section id="workflow" class="workflow">
+
+        <div class="section-header">
+
+            <h2>DevOps Workflow</h2>
+
+            <p>
+                Complete deployment pipeline from development to production.
+            </p>
+
+        </div>
+
+        <div class="workflow-timeline">
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">1</div>
+
+                <h3>Developer</h3>
+
+                <p>Write code using VS Code.</p>
+
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">2</div>
+
+                <h3>Git</h3>
+
+                <p>Track every change.</p>
+
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">3</div>
+
+                <h3>GitHub</h3>
+
+                <p>Push repository.</p>
+
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">4</div>
+
+                <h3>Azure DevOps</h3>
+
+                <p>Run CI/CD Pipeline.</p>
+
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">5</div>
+
+                <h3>Terraform</h3>
+
+                <p>Create Azure Infrastructure.</p>
+
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">6</div>
+
+                <h3>Docker</h3>
+
+                <p>Build Container Image.</p>
+
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">7</div>
+
+                <h3>Azure Container Registry</h3>
+
+                <p>Store Docker Images.</p>
+
+            </div>
+
+            <div class="workflow-arrow">↓</div>
+
+            <div class="workflow-item">
+
+                <div class="workflow-circle">8</div>
+
+                <h3>Kubernetes</h3>
+
+                <p>Deploy & Scale Application.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Architecture -->
+    <!-- Part 3 Starts Here -->
+    <!-- ========================= -->
+    <!-- Architecture -->
+    <!-- ========================= -->
+
+    <section id="architecture" class="architecture">
+
+        <div class="section-header">
+
+            <h2>System Architecture</h2>
+
+            <p>
+                High-level architecture of the Azure DevOps deployment platform.
+            </p>
+
+        </div>
+
+        <div class="architecture-container">
+
+            <div class="architecture-box">
+
+                <div class="architecture-icon">
+
+                    <img src="{{ url_for('static', filename='images/logos/python.svg') }}" alt="Python">
+
+                </div>
+
+                <h3>Python</h3>
+
+                <p>Backend application running on Flask.</p>
+
+            </div>
+
+            <div class="architecture-line">↓</div>
+
+            <div class="architecture-box">
+                <div class="architecture-icon">
+
+                    <img src="{{ url_for('static', filename='images/logos/flask.svg') }}" alt="Flask">
+                </div>
+                <h3>Flask</h3>
+                <p>Handles routes and serves templates.</p>
+            </div>
+
+            <div class="architecture-line">↓</div>
+
+            <div class="architecture-box">
+                <div class="architecture-icon">
+                    <img src="{{ url_for('static', filename='images/logos/docker.svg') }}" alt="Docker">
+                </div>
+                <h3>Docker</h3>
+                <p>Packages the application into containers.</p>
+            </div>
+
+            <div class="architecture-line">↓</div>
+
+            <div class="architecture-box">
+                <div class="architecture-icon">
+                    <img src="{{ url_for('static', filename='images/logos/azure-devops.svg') }}" alt="Azure DevOps">
+                </div>
+                <h3>Azure DevOps</h3>
+                <p>Manages the development and deployment lifecycle.</p>
+            </div>
+
+            <div class="architecture-line">↓</div>
+
+            <div class="architecture-box">
+                <div class="architecture-icon">
+                    <img src="{{ url_for('static', filename='images/logos/kubernetes.svg') }}" alt="Kubernetes">
+                </div>
+                <h3>Kubernetes</h3>
+                <p>Deploys and manages containers.</p>
+            </div>
+
+            <div class="architecture-line">↓</div>
+
+            <div class="architecture-box">
+                <div class="architecture-icon">
+                    <img src="{{ url_for('static', filename='images/logos/azure.svg') }}" alt="Microsoft Azure">
+                </div>
+                <h3>Microsoft Azure</h3>
+                <p>Provides the cloud infrastructure.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Health Dashboard -->
+    <!-- ========================= -->
+
+    <section id="health" class="health">
+
+        <div class="section-header">
+
+            <h2>System Health</h2>
+
+            <p>
+                Live application information provided by Flask.
+            </p>
+
+        </div>
+
+        <div class="health-grid">
+
+            <div class="health-card">
+
+                <h3>Application</h3>
+
+                <div class="health-value">
+
+                    {{ dashboard.status }}
+
+                </div>
+
+            </div>
+
+            <div class="health-card">
+
+                <h3>Environment</h3>
+
+                <div class="health-value">
+
+                    {{ dashboard.environment }}
+
+                </div>
+
+            </div>
+
+            <div class="health-card">
+
+                <h3>Python Version</h3>
+
+                <div class="health-value">
+
+                    {{ dashboard.python_version }}
+
+                </div>
+
+            </div>
+
+            <div class="health-card">
+
+                <h3>Application Version</h3>
+
+                <div class="health-value">
+
+                    {{ dashboard.version }}
+
+                </div>
+
+            </div>
+
+            <div class="health-card">
+
+                <h3>Developer</h3>
+
+                <div class="health-value">
+
+                    {{ dashboard.author }}
+
+                </div>
+
+            </div>
+
+            <div class="health-card">
+
+                <h3>Framework</h3>
+
+                <div class="health-value">
+
+                    Flask 3.x
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Statistics -->
+    <!-- ========================= -->
+
+    <section class="statistics">
+
+        <div class="section-header">
+
+            <h2>Project Statistics</h2>
+
+            <p>
+                Current development status of the project.
+            </p>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <h2>8+</h2>
+
+                <p>Technologies</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>6</h2>
+
+                <p>Major Sections</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>100%</h2>
+
+                <p>Learning Progress</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>Version 2.0</h2>
+
+                <p>Dashboard</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Footer -->
+    <!-- Part 4 Starts Here -->
+    <!-- ========================= -->
+    <!-- Footer -->
+    <!-- ========================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- Brand -->
+
+            <div class="footer-section">
+
+                <h2>Azure DevOps Dashboard</h2>
+
+                <p>
+
+                    A modern Flask application demonstrating
+                    Docker, Terraform, Azure, Kubernetes
+                    and Azure DevOps Pipeline.
+
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="footer-section">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li><a href="#home">Home</a></li>
+
+                    <li><a href="#technology">Technology</a></li>
+
+                    <li><a href="#workflow">Workflow</a></li>
+
+                    <li><a href="#architecture">Architecture</a></li>
+
+                    <li><a href="#health">Health</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Technologies -->
+
+            <div class="footer-section">
+
+                <h3>Technologies</h3>
+
+                <ul>
+
+                    <li>Python</li>
+
+                    <li>Flask</li>
+
+                    <li>Docker</li>
+
+                    <li>Terraform</li>
+
+                    <li>Kubernetes</li>
+
+                    <li>Azure DevOps</li>
+
+                </ul>
+
+            </div>
+
+            <!-- Developer -->
+
+            <div class="footer-section">
+
+                <h3>Developer</h3>
+
+                <p>
+
+                    {{ dashboard.author }}
+
+                </p>
+
+                <p>
+
+                    Version {{ dashboard.version }}
+
+                </p>
+
+                <p>
+
+                    {{ dashboard.environment }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 Azure DevOps Dashboard
+
+                | Built with Flask ❤️
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- ========================= -->
+    <!-- JavaScript -->
+    <!-- ========================= -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

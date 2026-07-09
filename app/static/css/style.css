@@ -1,0 +1,1636 @@
+/* =========================================================
+   Azure DevOps Dashboard
+   Version 2.0
+   Global Styles
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+
+    background: linear-gradient(-45deg,
+            #030712,
+            #0f172a,
+            #0b1f3a,
+            #111827,
+            #001f3f);
+
+    background-size: 400% 400%;
+
+    animation: gradientMove 18s ease infinite;
+
+    color: white;
+
+    overflow-x: hidden;
+
+    min-height: 100vh;
+
+}
+
+@keyframes gradientMove {
+
+    0% {
+
+        background-position: 0% 50%;
+
+    }
+
+    50% {
+
+        background-position: 100% 50%;
+
+    }
+
+    100% {
+
+        background-position: 0% 50%;
+
+    }
+
+}
+
+
+.background-animation span:nth-child(1) {
+
+    width: 220px;
+    height: 220px;
+
+    left: 5%;
+    top: 15%;
+
+}
+
+.background-animation span:nth-child(2) {
+
+    width: 300px;
+    height: 300px;
+
+    right: 10%;
+    top: 10%;
+
+}
+
+.background-animation span:nth-child(3) {
+
+    width: 180px;
+    height: 180px;
+
+    left: 40%;
+    bottom: 10%;
+
+}
+
+.background-animation span:nth-child(4) {
+
+    width: 250px;
+    height: 250px;
+
+    right: 20%;
+    bottom: 15%;
+
+}
+
+.background-animation span:nth-child(5) {
+
+    width: 150px;
+    height: 150px;
+
+    left: 70%;
+    top: 45%;
+
+}
+
+
+
+.hero-visual {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+.logo-cloud {
+
+    width: 420px;
+
+    height: 420px;
+
+    position: relative;
+
+}
+
+.logo-cloud img {
+
+    position: absolute;
+
+    width: 90px;
+
+    transition: .4s;
+
+    animation: floatLogo 5s ease-in-out infinite;
+
+}
+
+.logo-cloud img:nth-child(1) {
+
+    top: 10%;
+
+    left: 40%;
+
+}
+
+.logo-cloud img:nth-child(2) {
+
+    top: 45%;
+
+    left: 10%;
+
+}
+
+.logo-cloud img:nth-child(3) {
+
+    top: 45%;
+
+    right: 10%;
+
+}
+
+.logo-cloud img:nth-child(4) {
+
+    bottom: 10%;
+
+    left: 40%;
+
+}
+
+.logo-cloud img:nth-child(5) {
+
+    top: 25%;
+
+    right: 0;
+
+}
+
+.logo-cloud img:nth-child(6) {
+
+    top: 25%;
+
+    left: 0;
+
+}
+
+@keyframes floatLogo {
+
+    0% {
+
+        transform: translateY(0px);
+
+    }
+
+    50% {
+
+        transform: translateY(-15px);
+
+    }
+
+    100% {
+
+        transform: translateY(0px);
+
+    }
+
+}
+
+.logo-cloud img:hover {
+
+    transform: scale(1.2);
+
+    filter: drop-shadow(0 0 20px rgba(0, 164, 239, .6));
+
+}
+
+/* =========================================================
+   Scrollbar
+========================================================= */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #0f172a;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #00A4EF;
+
+    border-radius: 10px;
+
+}
+
+/* =========================================================
+   Links
+========================================================= */
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+/* =========================================================
+   Section
+========================================================= */
+
+section {
+
+    padding: 100px 10%;
+
+}
+
+/* =========================================================
+   Section Heading
+========================================================= */
+
+.section-header {
+
+    text-align: center;
+
+    margin-bottom: 60px;
+
+}
+
+.section-header h2 {
+
+    font-size: 42px;
+
+    color: #00A4EF;
+
+    margin-bottom: 15px;
+
+}
+
+.section-header p {
+
+    color: #cbd5e1;
+
+    font-size: 18px;
+
+}
+
+/* =========================================================
+   Navigation
+========================================================= */
+
+.navbar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 10%;
+
+    background: rgba(8, 17, 31, .80);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+
+}
+
+.logo {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: #00A4EF;
+
+    letter-spacing: 1px;
+
+}
+
+.nav-links {
+
+    display: flex;
+
+    list-style: none;
+
+    gap: 35px;
+
+}
+
+.nav-links li {
+
+    list-style: none;
+
+}
+
+.nav-links a {
+
+    color: white;
+
+    font-weight: 500;
+
+    transition: .3s;
+
+}
+
+.nav-links a:hover {
+
+    color: #00A4EF;
+
+}
+
+.navbar.scrolled {
+
+    background: rgba(8, 17, 31, .95);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+
+}
+
+.nav-links a.active {
+
+    color: #00A4EF;
+
+}
+
+/* =========================================================
+   Hero
+========================================================= */
+
+.hero {
+
+    min-height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+}
+
+.hero-content {
+
+    max-width: 850px;
+
+}
+
+.hero-tag {
+
+    display: inline-block;
+
+    padding: 10px 20px;
+
+    border-radius: 50px;
+
+    background: rgba(0, 164, 239, .15);
+
+    border: 1px solid rgba(0, 164, 239, .35);
+
+    color: #00A4EF;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+
+}
+
+.hero h1 {
+
+    font-size: 72px;
+
+    font-weight: 800;
+
+    margin-bottom: 20px;
+
+    line-height: 1.1;
+
+}
+
+.hero-subtitle {
+
+    font-size: 30px;
+
+    color: #00A4EF;
+
+    margin-bottom: 20px;
+
+}
+
+.hero-description {
+
+    font-size: 20px;
+
+    color: #cbd5e1;
+
+    line-height: 1.8;
+
+    margin-bottom: 40px;
+
+}
+
+/* =========================================================
+   Hero Buttons
+========================================================= */
+
+.hero-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+}
+
+.primary-btn {
+
+    padding: 16px 36px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    color: white;
+
+    background: linear-gradient(45deg,
+            #0078D4,
+            #00A4EF);
+
+    transition: .35s;
+
+}
+
+.primary-btn:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 35px rgba(0, 164, 239, .35);
+
+}
+
+.secondary-btn {
+
+    padding: 16px 36px;
+
+    border-radius: 10px;
+
+    border: 2px solid #00A4EF;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    transition: .35s;
+
+}
+
+.secondary-btn:hover {
+
+    background: #00A4EF;
+
+    transform: translateY(-5px);
+
+}
+
+/* =========================================================
+   Utility
+========================================================= */
+
+.container {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+}
+
+/* =========================================================
+   Technology Section
+========================================================= */
+
+.technology {
+
+    background: rgba(255, 255, 255, .02);
+
+}
+
+.tech-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+    gap: 30px;
+
+}
+
+/* =========================================================
+   Technology Card
+========================================================= */
+
+.tech-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    gap: 15px;
+
+    background: rgba(255, 255, 255, .05);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 20px;
+
+    padding: 35px;
+
+    backdrop-filter: blur(14px);
+
+    transition: .35s;
+
+}
+
+.tech-card:hover {
+
+    transform: translateY(-10px);
+
+    border-color: #00A4EF;
+
+    box-shadow: 0 20px 45px rgba(0, 164, 239, .25);
+
+}
+
+.tech-icon {
+
+    width: 80px;
+
+    height: 80px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+.tech-icon img {
+
+    width: 64px;
+
+    height: 64px;
+
+    object-fit: contain;
+
+    transition: .3s;
+
+}
+
+.tech-card:hover .tech-icon img {
+
+    transform: scale(1.1);
+
+}
+
+.tech-card h3 {
+
+    font-size: 26px;
+
+    margin: 0;
+
+}
+
+.tech-version {
+
+    color: #00A4EF;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+}
+
+.tech-card p {
+
+    margin: 0;
+
+    color: #cbd5e1;
+
+}
+
+.status {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 8px 20px;
+
+    min-width: 110px;
+
+    border-radius: 999px;
+
+    font-weight: 600;
+
+}
+
+
+
+/* =========================================================
+   Status Badges
+========================================================= */
+
+.status {
+
+    display: inline-block;
+
+    padding: 8px 20px;
+
+    border-radius: 50px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+/* Running */
+
+.running {
+
+    background: #198754;
+
+    color: white;
+
+}
+
+/* Ready */
+
+.ready {
+
+    background: #0D6EFD;
+
+    color: white;
+
+}
+
+/* Connected */
+
+.connected {
+
+    background: #00A4EF;
+
+    color: white;
+
+}
+
+/* Configured */
+
+.configured {
+
+    background: #6F42C1;
+
+    color: white;
+
+}
+
+/* Pending */
+
+.pending {
+
+    background: #FFC107;
+
+    color: #111827;
+
+}
+
+/* Coming Soon */
+
+.coming-soon {
+
+    background: #6C757D;
+
+    color: white;
+
+}
+
+/* =========================================================
+   Workflow
+========================================================= */
+
+.workflow {
+
+    padding-top: 120px;
+
+}
+
+.workflow-timeline {
+
+    max-width: 750px;
+
+    margin: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+/* =========================================================
+   Workflow Card
+========================================================= */
+
+.workflow-item {
+
+    width: 100%;
+
+    background: rgba(255, 255, 255, .05);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    transition: .35s;
+
+    backdrop-filter: blur(14px);
+
+}
+
+.workflow-item:hover {
+
+    transform: scale(1.03);
+
+    border-color: #00A4EF;
+
+    box-shadow: 0 20px 40px rgba(0, 164, 239, .25);
+
+}
+
+/* =========================================================
+   Workflow Circle
+========================================================= */
+
+.workflow-circle {
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    margin: auto;
+
+    margin-bottom: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: linear-gradient(135deg,
+            #0078D4,
+            #00A4EF);
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+}
+
+.workflow-item h3 {
+
+    margin-bottom: 12px;
+
+    font-size: 24px;
+
+}
+
+.workflow-item p {
+
+    color: #cbd5e1;
+
+    line-height: 1.6;
+
+}
+
+/* =========================================================
+   Workflow Arrow
+========================================================= */
+
+.workflow-arrow {
+
+    font-size: 32px;
+
+    color: #00A4EF;
+
+    margin: 18px 0;
+
+    animation: bounce 1.5s infinite;
+
+}
+
+/* =========================================================
+   Bounce Animation
+========================================================= */
+
+@keyframes bounce {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(10px);
+
+    }
+
+}
+
+/* =========================================================
+   Architecture
+========================================================= */
+
+.architecture {
+
+    background: rgba(255, 255, 255, .02);
+
+}
+
+.architecture-container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+.architecture-box {
+
+    width: 100%;
+
+    max-width: 550px;
+
+    background: rgba(255, 255, 255, .05);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 18px;
+
+    padding: 28px;
+
+    text-align: center;
+
+    backdrop-filter: blur(15px);
+
+    transition: .35s;
+
+}
+
+.architecture-box:hover {
+
+    transform: translateY(-8px);
+
+    border-color: #00A4EF;
+
+    box-shadow: 0 18px 45px rgba(0, 164, 239, .25);
+
+}
+
+.architecture-icon {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+
+}
+
+.architecture-icon img {
+
+    width: 64px;
+
+    height: 64px;
+
+    object-fit: contain;
+
+    transition: .3s;
+
+}
+
+.architecture-box:hover .architecture-icon img {
+
+    transform: scale(1.1);
+
+}
+
+.architecture-box h3 {
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+
+}
+
+.architecture-box p {
+
+    color: #cbd5e1;
+
+    line-height: 1.7;
+
+}
+
+.architecture-line {
+
+    font-size: 32px;
+
+    color: #00A4EF;
+
+    animation: bounce 1.5s infinite;
+
+}
+
+/* =========================================================
+   Health Dashboard
+========================================================= */
+
+.health {
+
+    padding-top: 120px;
+
+}
+
+.health-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 30px;
+
+}
+
+.health-card {
+
+    background: rgba(255, 255, 255, .05);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    transition: .35s;
+
+    backdrop-filter: blur(15px);
+
+}
+
+.health-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: #00A4EF;
+
+    box-shadow: 0 18px 45px rgba(0, 164, 239, .25);
+
+}
+
+.health-card h3 {
+
+    color: #00A4EF;
+
+    margin-bottom: 18px;
+
+    font-size: 22px;
+
+}
+
+.health-value {
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+    color: white;
+
+    word-break: break-word;
+
+}
+
+/* =========================================================
+   Statistics
+========================================================= */
+
+.statistics {
+
+    background: rgba(255, 255, 255, .02);
+
+}
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 30px;
+
+}
+
+.stat-card {
+
+    background: rgba(255, 255, 255, .05);
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 20px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    transition: .35s;
+
+    backdrop-filter: blur(15px);
+
+}
+
+.stat-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: #00A4EF;
+
+    box-shadow: 0 18px 45px rgba(0, 164, 239, .25);
+
+}
+
+.stat-card h2 {
+
+    font-size: 42px;
+
+    color: #00A4EF;
+
+    margin-bottom: 15px;
+
+}
+
+.stat-card p {
+
+    color: #cbd5e1;
+
+    font-size: 18px;
+
+}
+
+/* =========================================================
+   Glass Hover Glow
+========================================================= */
+
+.tech-card:hover,
+.workflow-item:hover,
+.architecture-box:hover,
+.health-card:hover,
+.stat-card:hover {
+
+    background: rgba(255, 255, 255, .08);
+
+}
+
+/* =========================================================
+   Footer
+========================================================= */
+
+.footer {
+
+    padding: 80px 10% 30px;
+
+    background: #050b16;
+
+    border-top: 1px solid rgba(255, 255, 255, .08);
+
+}
+
+.footer-container {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 40px;
+
+    margin-bottom: 40px;
+
+}
+
+.footer-section h2,
+.footer-section h3 {
+
+    color: #00A4EF;
+
+    margin-bottom: 20px;
+
+}
+
+.footer-section p {
+
+    color: #cbd5e1;
+
+    line-height: 1.8;
+
+    margin-bottom: 10px;
+
+}
+
+.footer-section ul {
+
+    list-style: none;
+
+}
+
+.footer-section ul li {
+
+    margin-bottom: 12px;
+
+}
+
+.footer-section ul li a {
+
+    color: #cbd5e1;
+
+    transition: .3s;
+
+}
+
+.footer-section ul li a:hover {
+
+    color: #00A4EF;
+
+    padding-left: 8px;
+
+}
+
+.footer-bottom {
+
+    border-top: 1px solid rgba(255, 255, 255, .08);
+
+    padding-top: 25px;
+
+    text-align: center;
+
+    color: #94a3b8;
+
+}
+
+/* =========================================================
+   Fade Animation
+========================================================= */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.hero,
+.tech-card,
+.workflow-item,
+.architecture-box,
+.health-card,
+.stat-card,
+.footer {
+
+    animation: fadeUp .8s ease;
+
+}
+
+/* =========================================================
+   Responsive
+========================================================= */
+
+@media(max-width:992px) {
+
+    .hero h1 {
+
+        font-size: 56px;
+
+    }
+
+    .hero-subtitle {
+
+        font-size: 24px;
+
+    }
+
+    .section-header h2 {
+
+        font-size: 36px;
+
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 20px;
+
+        padding: 20px;
+
+    }
+
+    .nav-links {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 20px;
+
+    }
+
+    .hero {
+
+        min-height: auto;
+
+        padding-top: 140px;
+
+    }
+
+    .hero h1 {
+
+        font-size: 42px;
+
+    }
+
+    .hero-description {
+
+        font-size: 18px;
+
+    }
+
+    .hero-buttons {
+
+        flex-direction: column;
+
+        align-items: center;
+
+    }
+
+    .primary-btn,
+    .secondary-btn {
+
+        width: 260px;
+
+    }
+
+    section {
+
+        padding: 80px 8%;
+
+    }
+
+}
+
+@media(max-width:480px) {
+
+    .hero h1 {
+
+        font-size: 34px;
+
+    }
+
+    .hero-subtitle {
+
+        font-size: 20px;
+
+    }
+
+    .section-header h2 {
+
+        font-size: 30px;
+
+    }
+
+    .logo {
+
+        font-size: 22px;
+
+    }
+
+    .tech-icon {
+
+        font-size: 42px;
+
+    }
+
+    .workflow-circle {
+
+        width: 50px;
+
+        height: 50px;
+
+        font-size: 18px;
+
+    }
+
+    .health-value {
+
+        font-size: 22px;
+
+    }
+
+}
+
+/* =========================================================
+   Selection Color
+========================================================= */
+
+::selection {
+
+    background: #00A4EF;
+
+    color: white;
+
+}
+
+/* =========================================================
+   Focus
+========================================================= */
+
+button:focus,
+a:focus {
+
+    outline: 2px solid #00A4EF;
+
+    outline-offset: 4px;
+
+}
+
+/* ===========================
+   Live Status Bar
+=========================== */
+
+.status-bar {
+
+    width: 100%;
+
+    height: 45px;
+
+    background: rgba(0, 0, 0, .35);
+
+    backdrop-filter: blur(18px);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 0 40px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+
+    font-size: 14px;
+
+}
+
+.status-left,
+.status-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+.online-dot {
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow: 0 0 12px #22c55e;
+
+    animation: pulse 1.5s infinite;
+
+}
+
+@keyframes pulse {
+
+    0% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+    50% {
+
+        transform: scale(1.4);
+
+        opacity: .5;
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+/* Scroll Progress */
+
+#scroll-progress {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 0;
+
+    height: 4px;
+
+    background: #00A4EF;
+
+    z-index: 9999;
+
+    transition: .2s;
+
+}
+
+/* Back To Top */
+
+#backToTop {
+
+    position: fixed;
+
+    right: 30px;
+
+    bottom: 30px;
+
+    width: 50px;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #00A4EF;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .3s;
+
+    z-index: 999;
+
+}
+
+#backToTop:hover {
+
+    transform: translateY(-5px);
+
+}
+
+/* ==========================================
+   Reveal Animation
+========================================== */
+
+
+.show {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* =========================================================
+   End of Version 2.0
+========================================================= */
